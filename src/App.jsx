@@ -6,6 +6,7 @@ import { sample } from './components/sample.js';
 
 function App() {
 
+  // contact
   const [contact, setContact] = useState({
     name: '',
     title: '',
@@ -15,19 +16,12 @@ function App() {
     linkedin: ''
   });
 
-  const update = (key, value) => {
-    setContact({
-      ...contact,
-      [key]: value
-    });
-  };
-
   // show sample
   const handleShowSample = () => {
     setContact(sample.contact);
   };
 
-// clear btn
+  // clear btn
   const handleClear = () => {
     setContact({
       name: '',
@@ -38,12 +32,55 @@ function App() {
       linkedin: ''
     });
 
+    setSummary('');
+
+  };
+
+  // summary
+  const [summary, setSummary] = useState('')
+
+  // experience
+  const [experience, setExperience] = useState([])
+
+  const addExperience = () => {
+    setExperience(prev => (
+      [
+        ...prev,
+        {
+          id: '',
+          company: '',
+          role: '',
+          location: '',
+          startDate: '',
+          endDate: '',
+          description: ''
+        }
+      ]
+    ))
+  }
+
+  // update
+  const update = (key, value) => {
+    if (key === 'summary') {
+      setSummary(value);
+    } else {
+      setContact(prev => ({
+        ...prev,
+        [key]: value
+      }));
+    }
   };
 
   return (
     <>
       <Header onShowSample={handleShowSample} onClear={handleClear} />
-      <Body contact={contact} update={update} />
+      <Body
+        contact={contact}
+        update={update}
+        summary={summary}
+        experience={experience}
+        addExperience ={addExperience}
+      />
     </>
   )
 }

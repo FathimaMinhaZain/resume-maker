@@ -1,5 +1,5 @@
-import Textfield from './Textfield.jsx'
-import SectionCard from './SectionCard.jsx'
+import Textfield from '../Textfield.jsx'
+import SectionCard from '../SectionCard.jsx'
 
 export default function ContactForm({ contact, update }) {
     const contactFields = [

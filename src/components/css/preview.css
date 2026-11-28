@@ -11,23 +11,21 @@
     color: #222;
 }
 
-/* Name */
+/* preview-header */
 .preview-name {
     font-size: 30px;
     font-weight: 700;
     margin: 0 0 6px;
-    color: #111;
+    /* color: #111;  */
 }
 
-/* Professional title */
 .preview-title {
     font-size: 17px;
     font-weight: 600;
     margin: 0 0 14px;
-    color: #333;
+    /* color: #333; */
 }
 
-/* Location, phone and email */
 .preview-contact {
     display: flex;
     flex-wrap: wrap;
@@ -36,13 +34,32 @@
     row-gap: 8px;
     font-size: 12px;
     margin-bottom: 8px;
-    color: #333;
+    /* color: #333; */
 }
 
-/* LinkedIn */
 .preview-link {
     flex-basis: 100%;
     margin: 0;
     font-size: 12px;
     overflow-wrap: anywhere;
+}
+
+/* preview-section */
+
+.preview-section {
+    margin-top: 20px;
+}
+
+.preview-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.preview-section-content {
+    font-size: 13px;
+    line-height: 1.5;
 }

@@ -1,6 +1,7 @@
 import './css/preview.css'
+import PreviewSection from './PreviewSection.jsx'
 
-export function Preview({ contact }) {
+export function Preview({ contact, summary }) {
     return (
         <>
             <div className="preview-card">
@@ -18,7 +19,17 @@ export function Preview({ contact }) {
                     {contact.linkedin && <p className="preview-link">{contact.linkedin}</p>}
                 </div>
 
+
+                {summary.trim() && (
+                    <PreviewSection title='Summary'>
+                        {summary}
+                    </PreviewSection>
+                )}
+
+
             </div>
+
+
         </>
     )
 }
