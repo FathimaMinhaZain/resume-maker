@@ -2,7 +2,13 @@ import './css/body.css'
 import Editor from './Editor.jsx'
 import { Preview } from './Preview.jsx'
 
-export default function Body({ contact, update, summary, experience, addExperience }) {
+export default function Body({
+    contact,
+    update,
+    summary,
+    experience,
+    addExperience
+}) {
 
     return (
         <>
@@ -14,7 +20,12 @@ export default function Body({ contact, update, summary, experience, addExperien
                     experience={experience}
                     addExperience={addExperience}
                 />
-                <Preview contact={contact} summary={summary} />
+                <Preview
+                    contact={contact}
+                    summary={summary}
+                    experience={experience}
+                    addExperience={addExperience}
+                />
             </div>
         </>
     )

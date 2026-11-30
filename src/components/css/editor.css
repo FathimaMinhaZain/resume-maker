@@ -73,3 +73,34 @@
 .summary-card .field-container {
     grid-column: 1 / -1;
 }
+
+/* experience */
+.experience-entry {
+    gap: 10px;
+}
+
+.role, .description {
+    grid-column: 1 / -1;
+}
+
+.experience-entry hr {
+    border: 0;
+    border-top: 1px solid #f1bed2;
+}
+
+.add-experience-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #EA4C89;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.add-experience-btn:hover {
+    background-color: #d83b78;
+}

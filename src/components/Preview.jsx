@@ -1,7 +1,12 @@
 import './css/preview.css'
 import PreviewSection from './PreviewSection.jsx'
 
-export function Preview({ contact, summary }) {
+export function Preview({
+    contact,
+    summary,
+    experience,
+    addExperience
+}) {
     return (
         <>
             <div className="preview-card">
@@ -19,13 +24,45 @@ export function Preview({ contact, summary }) {
                     {contact.linkedin && <p className="preview-link">{contact.linkedin}</p>}
                 </div>
 
+                <div className="preview-summary">
+                    {summary.trim() && (
+                        <PreviewSection title='Summary'>
+                            {summary}
+                        </PreviewSection>
+                    )}
+                </div>
 
-                {summary.trim() && (
-                    <PreviewSection title='Summary'>
-                        {summary}
-                    </PreviewSection>
-                )}
+                <div className="preview-experience">
+                    {experience.length > 0 && (
+                        <PreviewSection title="Experience">
 
+                            {experience.map((item) => (
+                                <div key={item.id}>
+                                    {item.role && <h3>{item.role}</h3>}
+
+                                    {(item.startDate || item.endDate) && (
+                                        <p>
+                                            {item.startDate}
+                                            {item.startDate && item.endDate && ' - '}
+                                            {item.endDate}
+                                        </p>
+                                    )}
+
+                                    {(item.company || item.location) && (
+                                        <h6>
+                                            {item.company}
+                                            {item.company && item.location && ' | '}
+                                            {item.location}
+                                        </h6>
+                                    )}
+
+                                    {item.description && <p>{item.description}</p>}
+                                </div>
+                            ))}
+
+                        </PreviewSection>
+                    )}
+                </div>
 
             </div>
 

@@ -19,6 +19,8 @@ function App() {
   // show sample
   const handleShowSample = () => {
     setContact(sample.contact);
+    setSummary(sample.summary);
+    setExperience(sample.experience);
   };
 
   // clear btn
@@ -47,7 +49,7 @@ function App() {
       [
         ...prev,
         {
-          id: '',
+          id: Math.max(0, ...prev.map(item => item.id)) + 1,
           company: '',
           role: '',
           location: '',
@@ -79,7 +81,7 @@ function App() {
         update={update}
         summary={summary}
         experience={experience}
-        addExperience ={addExperience}
+        addExperience={addExperience}
       />
     </>
   )
