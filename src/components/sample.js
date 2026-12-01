@@ -25,11 +25,25 @@ export const sample = {
         {
             id: 2,
             company: 'The Wraith',
-            role: 'Independent Operative',
+            role: 'Captain',
             location: 'Ketterdam',
             startDate: '2019-07-01',
             endDate: '',
             description: 'Conducted independent investigations, tracked high-value targets, and used stealth and reconnaissance skills to complete missions.'
         }
-    ]
+    ],
+
+    education: [
+        {
+            id: 1,
+            degree: 'Martial Arts, Knife Work',
+            school: 'The Dregs',
+            location: 'Ketterdam',
+            startDate: 'May 2012',
+            endDate: 'Jan 2013',
+            description: 'CGPA: 10, Kill Percent: 99.99%'
+        }
+    ],
+
+
 }

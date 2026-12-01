@@ -2,14 +2,26 @@ import './css/editor.css'
 import ContactForm from './forms/ContactForm.jsx'
 import SummaryForm from './forms/SummaryForm.jsx'
 import ExperienceForm from './forms/ExperienceForm.jsx'
+import EducationForm from './forms/EducationForm.jsx'
 
-export default function Editor({contact, update, summary, experience, addExperience}) {
+export default function Editor({
+    contact,
+    update,
+    summary,
+    experience,
+    addExperience,
+    setExperience,
+    education,
+    addEducation,
+    setEducation
+}) {
     return (
         <div className="editor-container">
             <div className="personal-info">
                 <ContactForm contact={contact} update={update} />
                 <SummaryForm summary={summary} update={update} />
-                <ExperienceForm experience={experience} addExperience={addExperience} />
+                <ExperienceForm experience={experience} addExperience={addExperience} update={update} setExperience={setExperience}/>
+                <EducationForm education={education} addEducation={addEducation} update={update} setEducation={setEducation}/>
             </div>
 
         </div>

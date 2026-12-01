@@ -75,20 +75,22 @@
 }
 
 /* experience */
-.experience-entry {
+.e-entry {
     gap: 10px;
 }
 
-.role, .description {
+.role,
+.description,
+.degree {
     grid-column: 1 / -1;
 }
 
-.experience-entry hr {
+.e-entry hr {
     border: 0;
     border-top: 1px solid #f1bed2;
 }
 
-.add-experience-btn {
+.add-e-btn {
     width: 100%;
     padding: 10px;
     background-color: #EA4C89;
@@ -101,6 +103,33 @@
     transition: background-color 0.2s;
 }
 
-.add-experience-btn:hover {
+.add-e-btn:hover {
     background-color: #d83b78;
+}
+
+.e-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size:18px;
+}
+
+.e-header h3 {
+    margin: 0;
+}
+
+.remove-btn {
+    background: transparent;
+    border: 2px solid #d83b78;
+    color: #d83b78;
+    font-size: 13px;
+    border-radius:30px;
+    padding:8px;
+}
+
+.remove-btn:hover {
+    background-color: #d83b78;
+    color: white;
+}
 }

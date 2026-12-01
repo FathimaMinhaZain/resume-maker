@@ -13,7 +13,7 @@ export default function ContactForm({ contact, update }) {
         {
             key: 'title',
             label: 'Title',
-            placeholder: 'Software Engineer',
+            placeholder: 'Captain',
             type: 'text',
             autoComplete: 'title'
         }, 
@@ -34,7 +34,7 @@ export default function ContactForm({ contact, update }) {
         {
             key: 'location',
             label: 'Location',
-            placeholder: 'Ketterdam, Fjerda',
+            placeholder: 'Ketterdam',
             type: 'text',
             autoComplete: 'location'
         }, 
@@ -60,7 +60,7 @@ export default function ContactForm({ contact, update }) {
                             key={field.key}
                             label={field.label}
                             value={contact[field.key]}
-                            onChange={(e) => update(field.key, e.target.value)}
+                            onChange={(e) => update('contact',{[field.key]:e.target.value})}
                             placeholder={field.placeholder}
                             type={field.type}
                             autoComplete={field.autoComplete}

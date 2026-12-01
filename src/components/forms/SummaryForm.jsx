@@ -16,7 +16,7 @@ export default function SummaryForm({summary, update}) {
                             label='Summary'
                             value={summary}
                             onChange={(e) => update("summary", e.target.value)}
-                            placeholder="Software Engineer with an interest in..."
+                            placeholder="Pirate with an interest in..."
                         ></Textarea>
 
 

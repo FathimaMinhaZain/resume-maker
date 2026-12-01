@@ -5,7 +5,7 @@ export function Preview({
     contact,
     summary,
     experience,
-    addExperience
+    education
 }) {
     return (
         <>
@@ -63,6 +63,39 @@ export function Preview({
                         </PreviewSection>
                     )}
                 </div>
+
+                <div className="preview-education">
+                    {education.length > 0 && (
+                        <PreviewSection title="Education">
+
+                            {education.map((item) => (
+                                <div key={item.id}>
+                                    {item.degree && <h3>{item.degree}</h3>}
+
+                                    {(item.startDate || item.endDate) && (
+                                        <p>
+                                            {item.startDate}
+                                            {item.startDate && item.endDate && ' - '}
+                                            {item.endDate}
+                                        </p>
+                                    )}
+
+                                    {(item.school || item.location) && (
+                                        <h6>
+                                            {item.school}
+                                            {item.school && item.location && ' | '}
+                                            {item.location}
+                                        </h6>
+                                    )}
+
+                                    {item.description && <p>{item.description}</p>}
+                                </div>
+                            ))}
+
+                        </PreviewSection>
+                    )}
+                </div>
+
 
             </div>
 

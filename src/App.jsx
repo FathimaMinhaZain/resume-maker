@@ -6,21 +6,12 @@ import { sample } from './components/sample.js';
 
 function App() {
 
-  // contact
-  const [contact, setContact] = useState({
-    name: '',
-    title: '',
-    email: '',
-    phone: '',
-    location: '',
-    linkedin: ''
-  });
-
   // show sample
   const handleShowSample = () => {
     setContact(sample.contact);
     setSummary(sample.summary);
     setExperience(sample.experience);
+    setEducation(sample.education);
   };
 
   // clear btn
@@ -35,8 +26,21 @@ function App() {
     });
 
     setSummary('');
+    setExperience([]);
+    setEducation([]);
 
   };
+
+  // states----------------------------------------------------------------------
+  // contact
+  const [contact, setContact] = useState({
+    name: '',
+    title: '',
+    email: '',
+    phone: '',
+    location: '',
+    linkedin: ''
+  });
 
   // summary
   const [summary, setSummary] = useState('')
@@ -61,15 +65,55 @@ function App() {
     ))
   }
 
+  // education
+  const [education, setEducation] = useState([])
+
+  const addEducation = () => {
+    setEducation(prev => (
+      [
+        ...prev,
+        {
+          id: Math.max(0, ...prev.map(item => item.id)) + 1,
+          degree: '',
+          school: '',
+          location: '',
+          startDate: '',
+          endDate: '',
+          description: ''
+        }
+      ]
+    ))
+  }
+
+  // -------------------------------------------------------------------------------
+
   // update
-  const update = (key, value) => {
-    if (key === 'summary') {
+  const update = (section, value) => {
+    if (section === 'summary') {
       setSummary(value);
-    } else {
+
+    } else if (section === 'contact') {
       setContact(prev => ({
         ...prev,
-        [key]: value
+        ...value
       }));
+
+    } else if (section === 'experience') {
+      setExperience(prev =>
+        prev.map(item => 
+          item.id === value.id
+          ?{...item, ...value}
+          : item
+        )
+      )
+    } else if (section === 'education') {
+      setEducation(prev =>
+        prev.map(item => 
+          item.id === value.id
+          ?{...item, ...value}
+          : item
+        )
+      )
     }
   };
 
@@ -80,8 +124,14 @@ function App() {
         contact={contact}
         update={update}
         summary={summary}
+
         experience={experience}
         addExperience={addExperience}
+        setExperience={setExperience}
+
+        education={education}
+        addEducation={addEducation}
+        setEducation={setEducation}
       />
     </>
   )

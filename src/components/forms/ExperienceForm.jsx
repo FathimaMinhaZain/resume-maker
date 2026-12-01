@@ -1,17 +1,7 @@
 import Textfield from '../Textfield.jsx'
 import SectionCard from '../SectionCard.jsx'
 
-//     {
-//   id:'',
-// company:'',
-// role:'',
-// location:'',
-// startDate:'',
-// endDate:'',
-// description:''
-// }
-
-export default function ExperienceForm({ experience, addExperience }) {
+export default function ExperienceForm({ experience, addExperience, update, setExperience }) {
 
   const experienceFields = [
 
@@ -22,7 +12,6 @@ export default function ExperienceForm({ experience, addExperience }) {
       type: 'text'
     },
     {
-      // id
       key: 'company',
       label: 'Company',
       placeholder: 'The Dregs',
@@ -31,7 +20,7 @@ export default function ExperienceForm({ experience, addExperience }) {
     {
       key: 'location',
       label: 'Location',
-      placeholder: 'Ketterdam, Fjerda',
+      placeholder: 'Ketterdam',
       type: 'text'
     },
     {
@@ -54,18 +43,24 @@ export default function ExperienceForm({ experience, addExperience }) {
     }
   ]
 
+  const removeExperience = (id) => {
+    setExperience(prev => prev.filter((item) => item.id !== id))
+  }
+
   return (
     <>
-      <div className="experience-card">
+      <div className="experience-card e-card">
         <SectionCard
           eyebrow='03'
           title='Experience'
         >
 
           {experience.map((item) => (
-            <div className='experience-entry' key={item.id}>
-
-              <h3>Role {item.id}</h3>
+            <div className='experience-entry e-entry' key={item.id}>
+              <div className="experience-header e-header">
+                <h3>Role {item.id}</h3>
+                <button className='remove-btn' onClick={() => removeExperience(item.id)}>Remove Role {item.id}</button>
+              </div>
 
               <div className="field-grid">
                 {experienceFields.map((field) => (
@@ -76,6 +71,14 @@ export default function ExperienceForm({ experience, addExperience }) {
                       label={field.label}
                       placeholder={field.placeholder}
                       type={field.type}
+                      value={item[field.key]}
+                      onChange={(e) =>
+                        update(
+                          'experience', {
+                          id: item.id,
+                          [field.key]: e.target.value
+                        })
+                      }
                     />
                   </div>
 
@@ -87,7 +90,7 @@ export default function ExperienceForm({ experience, addExperience }) {
             </div>
           ))}
 
-          <button className='add-experience-btn' type="button" onClick={addExperience}>
+          <button className='add-experience-btn add-e-btn' type="button" onClick={addExperience}>
             + Add Experience
           </button>
 

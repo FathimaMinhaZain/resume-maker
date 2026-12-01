@@ -7,7 +7,11 @@ export default function Body({
     update,
     summary,
     experience,
-    addExperience
+    addExperience,
+    setExperience,
+    education,
+    addEducation,
+    setEducation
 }) {
 
     return (
@@ -17,14 +21,23 @@ export default function Body({
                     contact={contact}
                     update={update}
                     summary={summary}
+
                     experience={experience}
                     addExperience={addExperience}
+                    setExperience={setExperience}
+                    
+                    education={education}
+                    addEducation={addEducation}
+                    setEducation={setEducation}
+
                 />
                 <Preview
                     contact={contact}
                     summary={summary}
                     experience={experience}
-                    addExperience={addExperience}
+                    // addExperience={addExperience}
+                    education={education}
+                // addEducation={addEducation}
                 />
             </div>
         </>
