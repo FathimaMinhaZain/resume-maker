@@ -1,65 +1,100 @@
 .preview-card {
     width: 50%;
-    min-height: 700px;
-    padding: 45px;
+    max-width: 8.5in;
+    min-height: 11in;
+    margin: 0 auto;
+    padding: 20px;
     box-sizing: border-box;
-    background-color: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    font-family: Arial, sans-serif;
-    color: #222;
+    background: #fff;
+    color: #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.4;
 }
 
-/* preview-header */
 .preview-name {
-    font-size: 30px;
+    margin: 0 0 3px;
+    font-size: 24pt;
     font-weight: 700;
-    margin: 0 0 6px;
-    /* color: #111;  */
 }
 
 .preview-title {
-    font-size: 17px;
-    font-weight: 600;
-    margin: 0 0 14px;
-    /* color: #333; */
+    margin: 0 0 10px;
+    font-size: 12pt;
+    font-weight: 400;
 }
 
 .preview-contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 22px;
-    row-gap: 8px;
-    font-size: 12px;
-    margin-bottom: 8px;
-    /* color: #333; */
+    display: block;
+    margin-bottom: 14px;
+    font-size: 10pt;
+    line-height: 1.5;
+}
+
+.preview-contact span {
+    display: inline;
+    margin-right: 12px;
 }
 
 .preview-link {
-    flex-basis: 100%;
-    margin: 0;
-    font-size: 12px;
+    margin: 2px 0 0;
     overflow-wrap: anywhere;
 }
 
-/* preview-section */
-
 .preview-section {
-    margin-top: 20px;
+    margin-top: 14px;
+    break-inside: avoid;
 }
 
 .preview-section-title {
-    font-size: 16px;
+    margin: 0 0 7px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #444;
+    font-size: 12pt;
     font-weight: 700;
     text-transform: uppercase;
-    margin: 0 0 10px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid #ddd;
 }
 
 .preview-section-content {
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 10.5pt;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.preview-section-content > div {
+    margin-bottom: 10px;
+}
+
+.preview-section-content h3 {
+    margin: 0 0 3px;
+    font-size: 11pt;
+    font-weight: 700;
+}
+
+.preview-section-content h5,
+.preview-section-content h6 {
+    margin: 3px 0 6px;
+    font-size: 9.5pt;
+    font-weight: 400;
+}
+
+.preview-section-content p {
+    margin: 3px 0 6px;
+}
+
+@media print {
+    @page {
+        margin: 0.65in;
+    }
+
+    .preview-card {
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
 }

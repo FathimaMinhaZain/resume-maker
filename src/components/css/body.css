@@ -4,3 +4,10 @@
     gap: 30px;
     padding: 20px;
 }
+
+/* .editor-container,
+.preview-card {
+    flex: 0 0 calc((100% - 30px) / 2);
+    min-width: 0;
+    box-sizing: border-box;
+} */
