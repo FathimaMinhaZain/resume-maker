@@ -18,7 +18,10 @@ export default function Body({
     skill,
 
     project,
-    setProject
+    setProject,
+
+    certificate,
+    setCertificate
 
 }) {
 
@@ -43,6 +46,9 @@ export default function Body({
                     project={project}
                     setProject={setProject}
 
+                    certificate={certificate}
+                    setCertificate={setCertificate}
+
                 />
                 <Preview
                     contact={contact}
@@ -51,6 +57,7 @@ export default function Body({
                     education={education}
                     skill={skill}
                     project={project}
+                    certificate={certificate}
                 />
             </div>
         </>

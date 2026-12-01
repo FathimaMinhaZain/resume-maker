@@ -48,7 +48,7 @@ export default function ProjectForm({ project, update, setProject }) {
     <>
       <div className="Project-card e-card">
         <SectionCard
-          eyebrow='03'
+          eyebrow='06'
           title='Project'
         >
 

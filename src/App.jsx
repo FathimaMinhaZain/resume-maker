@@ -14,6 +14,8 @@ function App() {
     setEducation(sample.education);
     setSkill(sample.skill);
     setProject(sample.project);
+    setCertificate(sample.certificate);
+
   };
 
   // clear btn
@@ -32,6 +34,7 @@ function App() {
     setEducation([]);
     setSkill('');
     setProject([]);
+    setCertificate([]);
   };
 
   // states----------------------------------------------------------------------
@@ -94,6 +97,9 @@ function App() {
   // project
   const [project, setProject] = useState([])
 
+  //certificate
+  const [certificate, setCertificate] = useState([])
+
   // -------------------------------------------------------------------------------
 
   // update
@@ -125,7 +131,7 @@ function App() {
       )
     } else if (section === 'skill') {
       setSkill(value);
-    }  else if (section === 'project') {
+    } else if (section === 'project') {
       setProject(prev =>
         prev.map(item =>
           item.id === value.id
@@ -133,7 +139,15 @@ function App() {
             : item
         )
       )
-    } 
+    } else if (section === 'certificate') {
+      setCertificate(prev =>
+        prev.map(item =>
+          item.id === value.id
+            ? { ...item, ...value }
+            : item
+        )
+      )
+    }
   };
 
   return (
@@ -156,6 +170,9 @@ function App() {
 
         project={project}
         setProject={setProject}
+
+        certificate={certificate}
+        setCertificate={setCertificate}
 
       />
     </>

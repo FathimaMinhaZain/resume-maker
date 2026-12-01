@@ -55,6 +55,15 @@ export const sample = {
             description: 'Planned and executed a high-risk infiltration of the Ice Court to rescue a prisoner, overcome security systems, and escape undetected.'
         }
     ],
+    certificate: [
+  {
+    id: 1,
+    certification: 'Advanced Martial Arts and Knife Combat',
+    academy: 'The Dregs Training Academy',
+    date: 'Jan 2013',
+    description: 'Completed intensive training in sword fighting, dagger combat, stealth, and hand-to-hand combat.'
+  }
+],
 
 
 }
