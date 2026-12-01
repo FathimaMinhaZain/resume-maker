@@ -5,7 +5,9 @@ export function Preview({
     contact,
     summary,
     experience,
-    education
+    education,
+    skill,
+    project
 }) {
     return (
         <>
@@ -96,6 +98,30 @@ export function Preview({
                     )}
                 </div>
 
+                <div className="preview-skill">
+                    {skill.trim() && (
+                        <PreviewSection title='Skill'>
+                            {skill}
+                        </PreviewSection>
+                    )}
+                </div>
+
+                <div className="preview-project">
+                    {project.length > 0 && (
+                        <PreviewSection title="project">
+
+                            {project.map((item) => (
+                                <div key={item.id}>
+                                    {item.name && <h3>{item.name}</h3>}
+
+                                    {item.link && <h5>{item.link}</h5>}
+                                    {item.description && <p>{item.description}</p>}
+                                </div>
+                            ))}
+
+                        </PreviewSection>
+                    )}
+                </div>
 
             </div>
 

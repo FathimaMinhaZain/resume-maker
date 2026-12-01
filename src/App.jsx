@@ -12,6 +12,8 @@ function App() {
     setSummary(sample.summary);
     setExperience(sample.experience);
     setEducation(sample.education);
+    setSkill(sample.skill);
+    setProject(sample.project);
   };
 
   // clear btn
@@ -28,7 +30,8 @@ function App() {
     setSummary('');
     setExperience([]);
     setEducation([]);
-
+    setSkill('');
+    setProject([]);
   };
 
   // states----------------------------------------------------------------------
@@ -85,6 +88,12 @@ function App() {
     ))
   }
 
+  // skill
+  const [skill, setSkill] = useState('')
+
+  // project
+  const [project, setProject] = useState([])
+
   // -------------------------------------------------------------------------------
 
   // update
@@ -100,21 +109,31 @@ function App() {
 
     } else if (section === 'experience') {
       setExperience(prev =>
-        prev.map(item => 
+        prev.map(item =>
           item.id === value.id
-          ?{...item, ...value}
-          : item
+            ? { ...item, ...value }
+            : item
         )
       )
     } else if (section === 'education') {
       setEducation(prev =>
-        prev.map(item => 
+        prev.map(item =>
           item.id === value.id
-          ?{...item, ...value}
-          : item
+            ? { ...item, ...value }
+            : item
         )
       )
-    }
+    } else if (section === 'skill') {
+      setSkill(value);
+    }  else if (section === 'project') {
+      setProject(prev =>
+        prev.map(item =>
+          item.id === value.id
+            ? { ...item, ...value }
+            : item
+        )
+      )
+    } 
   };
 
   return (
@@ -132,6 +151,12 @@ function App() {
         education={education}
         addEducation={addEducation}
         setEducation={setEducation}
+
+        skill={skill}
+
+        project={project}
+        setProject={setProject}
+
       />
     </>
   )

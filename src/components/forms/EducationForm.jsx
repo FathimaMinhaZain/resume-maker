@@ -55,15 +55,15 @@ export default function EducationForm({ education, addEducation, update, setEduc
                         <div className="education-entry e-entry" key={item.id}>
                             <div className="education-header e-header">
                                 <h3>Education {item.id}</h3>
-                                <button className='remove-btn' onClick={() => removeEducation(item.id)}>Remove Role {item.id}</button>
+                                <button className='remove-btn' onClick={() => removeEducation(item.id)}>Remove Education {item.id}</button>
                             </div>
 
                             <div className="field-grid">
                                 {educationFields.map((field) => (
 
-                                    <div className={field.key}>
+                                    <div className={field.key}  key={field.key}>
                                         <Textfield
-                                            key={field.key}
+                                            // key={field.key}
                                             label={field.label}
                                             placeholder={field.placeholder}
                                             type={field.type}

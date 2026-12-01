@@ -65,9 +65,9 @@ export default function ExperienceForm({ experience, addExperience, update, setE
               <div className="field-grid">
                 {experienceFields.map((field) => (
 
-                  <div className={field.key}>
+                  <div className={field.key}  key={field.key}>
                     <Textfield
-                      key={field.key}
+                      // key={field.key}
                       label={field.label}
                       placeholder={field.placeholder}
                       type={field.type}

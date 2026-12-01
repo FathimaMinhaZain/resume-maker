@@ -69,20 +69,18 @@
     resize: vertical;
 }
 
-/* summary */
-.summary-card .field-container {
+/* summary and others like her */
+.summary-card .field-container,
+.role,
+.description,
+.degree,
+.skill-card .field-container {
     grid-column: 1 / -1;
 }
 
 /* experience */
 .e-entry {
     gap: 10px;
-}
-
-.role,
-.description,
-.degree {
-    grid-column: 1 / -1;
 }
 
 .e-entry hr {
@@ -112,7 +110,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 15px;
-    font-size:18px;
+    font-size: 18px;
 }
 
 .e-header h3 {
@@ -124,12 +122,11 @@
     border: 2px solid #d83b78;
     color: #d83b78;
     font-size: 13px;
-    border-radius:30px;
-    padding:8px;
+    border-radius: 30px;
+    padding: 8px;
 }
 
 .remove-btn:hover {
     background-color: #d83b78;
     color: white;
-}
 }

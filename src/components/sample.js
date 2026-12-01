@@ -45,5 +45,16 @@ export const sample = {
         }
     ],
 
+    skill: 'Stealth and Surveillance, Knife Combat, Martial Arts, Intelligence Gathering, Reconnaissance, Strategic Planning, Observation, Adaptability',
+
+    project: [
+        {
+            id: 1,
+            name: 'The Ice Court Heist',
+            link: 'https://sixofcrows.fandom.com/wiki/Ice_Court',
+            description: 'Planned and executed a high-risk infiltration of the Ice Court to rescue a prisoner, overcome security systems, and escape undetected.'
+        }
+    ],
+
 
 }
