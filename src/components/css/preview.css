@@ -1,19 +1,22 @@
 .preview-container {
     height: calc(100vh - 140px);
     overflow-y: auto;
+    overflow-x: hidden;
     border: 1px solid #EA4C89;
-    border-radius: 16px
-
+    border-radius: 16px; 
+    padding: 16px;
+    box-sizing: border-box;
 }
 
 .preview-card {
-    max-width: 8.5in;
-    min-height: 11in;
+    width: 210mm;
+    min-height: 297mm;
+    /* flex: 0 0 auto; */
     margin: 0 auto;
-    padding: 20px;
+    padding: 8mm;
     box-sizing: border-box;
 
-    
+
     background: #fff;
     color: #111;
     font-family: Arial, Helvetica, sans-serif;
@@ -93,17 +96,34 @@
 
 @media print {
     @page {
-        margin: 0.65in;
+        size: A4;
+        margin: 15mm;
+    }
+
+    .body-container {
+        display: block;
+        padding: 0;
+    }
+
+    .editor-container {
+        display: none;
+    }
+
+    .preview-container {
+        height: auto;
+        overflow: visible;
+        padding: 0;
+        border: 0;
     }
 
     .preview-card {
         width: auto;
-        max-width: none;
         min-height: 0;
         margin: 0;
         padding: 0;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
+    }
+
+    .preview-section-content > div {
+        break-inside: avoid;
     }
 }

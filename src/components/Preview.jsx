@@ -1,5 +1,8 @@
 import './css/preview.css'
 import PreviewSection from './PreviewSection.jsx'
+import { useEffect, useRef, useState } from 'react'
+
+const A4_WIDTH_PX = (210 / 25.4) * 96
 
 export function Preview({
     contact,
@@ -10,10 +13,26 @@ export function Preview({
     project,
     certificate
 }) {
+
+    const previewRef = useRef(null)
+    const [pageScale, setPageScale] = useState(1)
+
+    useEffect(() => {
+        const preview = previewRef.current
+        if (!preview) return
+
+        const observer = new ResizeObserver(([entry]) => {
+            setPageScale(Math.min(1, entry.contentRect.width / A4_WIDTH_PX))
+        })
+
+        observer.observe(preview)
+        return () => observer.disconnect()
+    }, [])
+
     return (
         <>
-            <div className="preview-container">
-                <div className="preview-card">
+            <div className="preview-container" ref={previewRef}>
+                <div className="preview-card" style={{ zoom: pageScale }}>
 
                     <h1 className="preview-name">{contact.name}</h1>
 
