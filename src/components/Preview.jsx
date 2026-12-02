@@ -12,139 +12,142 @@ export function Preview({
 }) {
     return (
         <>
-            <div className="preview-card">
+            <div className="preview-container">
+                <div className="preview-card">
 
-                <h1 className="preview-name">{contact.name}</h1>
+                    <h1 className="preview-name">{contact.name}</h1>
 
-                {contact.title && (
-                    <h2 className="preview-title">{contact.title}</h2>
-                )}
-
-                <div className="preview-contact">
-                    {contact.phone && <span>{contact.phone}</span>}
-                    {contact.email && <span>{contact.email}</span>}
-                    {contact.location && <span>{contact.location}</span>}
-                    {contact.linkedin && <p className="preview-link">{contact.linkedin}</p>}
-                </div>
-
-                <div className="preview-summary">
-                    {summary.trim() && (
-                        <PreviewSection title='Summary'>
-                            {summary}
-                        </PreviewSection>
+                    {contact.title && (
+                        <h2 className="preview-title">{contact.title}</h2>
                     )}
-                </div>
 
-                <div className="preview-experience">
-                    {experience.length > 0 && (
-                        <PreviewSection title="Experience">
+                    <div className="preview-contact">
+                        {contact.phone && <span>{contact.phone}</span>}
+                        {contact.email && <span>{contact.email}</span>}
+                        {contact.location && <span>{contact.location}</span>}
+                        {contact.linkedin && <p className="preview-link">{contact.linkedin}</p>}
+                    </div>
 
-                            {experience.map((item) => (
-                                <div key={item.id}>
-                                    {item.role && <h3>{item.role}</h3>}
+                    <div className="preview-summary">
+                        {summary.trim() && (
+                            <PreviewSection title='Summary'>
+                                {summary}
+                            </PreviewSection>
+                        )}
+                    </div>
 
-                                    {(item.startDate || item.endDate) && (
-                                        <p>
-                                            {item.startDate}
-                                            {item.startDate && item.endDate && ' - '}
-                                            {item.endDate}
-                                        </p>
-                                    )}
+                    <div className="preview-experience">
+                        {experience.length > 0 && (
+                            <PreviewSection title="Experience">
 
-                                    {(item.company || item.location) && (
-                                        <h6>
-                                            {item.company}
-                                            {item.company && item.location && ' | '}
-                                            {item.location}
-                                        </h6>
-                                    )}
+                                {experience.map((item) => (
+                                    <div key={item.id}>
+                                        {item.role && <h3>{item.role}</h3>}
 
-                                    {item.description && <p>{item.description}</p>}
-                                </div>
-                            ))}
+                                        {(item.startDate || item.endDate) && (
+                                            <p>
+                                                {item.startDate}
+                                                {item.startDate && item.endDate && ' - '}
+                                                {item.endDate}
+                                            </p>
+                                        )}
 
-                        </PreviewSection>
-                    )}
-                </div>
+                                        {(item.company || item.location) && (
+                                            <h6>
+                                                {item.company}
+                                                {item.company && item.location && ' | '}
+                                                {item.location}
+                                            </h6>
+                                        )}
 
-                <div className="preview-education">
-                    {education.length > 0 && (
-                        <PreviewSection title="Education">
+                                        {item.description && <p>{item.description}</p>}
+                                    </div>
+                                ))}
 
-                            {education.map((item) => (
-                                <div key={item.id}>
-                                    {item.degree && <h3>{item.degree}</h3>}
+                            </PreviewSection>
+                        )}
+                    </div>
 
-                                    {(item.startDate || item.endDate) && (
-                                        <p>
-                                            {item.startDate}
-                                            {item.startDate && item.endDate && ' - '}
-                                            {item.endDate}
-                                        </p>
-                                    )}
+                    <div className="preview-education">
+                        {education.length > 0 && (
+                            <PreviewSection title="Education">
 
-                                    {(item.school || item.location) && (
-                                        <h6>
-                                            {item.school}
-                                            {item.school && item.location && ' | '}
-                                            {item.location}
-                                        </h6>
-                                    )}
+                                {education.map((item) => (
+                                    <div key={item.id}>
+                                        {item.degree && <h3>{item.degree}</h3>}
 
-                                    {item.description && <p>{item.description}</p>}
-                                </div>
-                            ))}
+                                        {(item.startDate || item.endDate) && (
+                                            <p>
+                                                {item.startDate}
+                                                {item.startDate && item.endDate && ' - '}
+                                                {item.endDate}
+                                            </p>
+                                        )}
 
-                        </PreviewSection>
-                    )}
-                </div>
+                                        {(item.school || item.location) && (
+                                            <h6>
+                                                {item.school}
+                                                {item.school && item.location && ' | '}
+                                                {item.location}
+                                            </h6>
+                                        )}
 
-                <div className="preview-skill">
-                    {skill.trim() && (
-                        <PreviewSection title='Skill'>
-                            {skill}
-                        </PreviewSection>
-                    )}
-                </div>
+                                        {item.description && <p>{item.description}</p>}
+                                    </div>
+                                ))}
 
-                <div className="preview-project">
-                    {project.length > 0 && (
-                        <PreviewSection title="project">
+                            </PreviewSection>
+                        )}
+                    </div>
 
-                            {project.map((item) => (
-                                <div key={item.id}>
-                                    {item.name && <h3>{item.name}</h3>}
+                    <div className="preview-skill">
+                        {skill.trim() && (
+                            <PreviewSection title='Skill'>
+                                {skill}
+                            </PreviewSection>
+                        )}
+                    </div>
 
-                                    {item.link && <h5>{item.link}</h5>}
-                                    {item.description && <p>{item.description}</p>}
-                                </div>
-                            ))}
+                    <div className="preview-project">
+                        {project.length > 0 && (
+                            <PreviewSection title="project">
 
-                        </PreviewSection>
-                    )}
-                </div>
+                                {project.map((item) => (
+                                    <div key={item.id}>
+                                        {item.name && <h3>{item.name}</h3>}
 
-                <div className="preview-certificate">
-                    {certificate.length > 0 && (
-                        <PreviewSection title="certificate">
+                                        {item.link && <h5>{item.link}</h5>}
+                                        {item.description && <p>{item.description}</p>}
+                                    </div>
+                                ))}
 
-                            {certificate.map((item) => (
-                                <div key={item.id}>
-                                    {item.certification && <h3>{item.certification}</h3>}
+                            </PreviewSection>
+                        )}
+                    </div>
 
-                                    {(item.academy || item.date) && (
-                                        <h6>
-                                            {item.academy}
-                                            {item.academy && item.date && ' | '}
-                                            {item.date}
-                                        </h6>
-                                    )}
-                                    {item.description && <p>{item.description}</p>}
-                                </div>
-                            ))}
+                    <div className="preview-certificate">
+                        {certificate.length > 0 && (
+                            <PreviewSection title="certificate">
 
-                        </PreviewSection>
-                    )}
+                                {certificate.map((item) => (
+                                    <div key={item.id}>
+                                        {item.certification && <h3>{item.certification}</h3>}
+
+                                        {(item.academy || item.date) && (
+                                            <h6>
+                                                {item.academy}
+                                                {item.academy && item.date && ' | '}
+                                                {item.date}
+                                            </h6>
+                                        )}
+                                        {item.description && <p>{item.description}</p>}
+                                    </div>
+                                ))}
+
+                            </PreviewSection>
+                        )}
+                    </div>
+
                 </div>
 
             </div>

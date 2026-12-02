@@ -1,0 +1,29 @@
+Edit 
+
+Track A4 preview steps
+Completed with input: {
+  "description": "Track A4 preview steps",
+  "query": "UPDATE todos SET title = 'Explaining scaled A4 preview steps', description = 'Give the user an ordered implementation guide to keep the 50/50 editor-preview split, add a scrollable viewer, render fixed A4 pages scaled to width, paginate overflow into stacked pages, and preserve A4 print output. Do not edit repository files.', status = 'pending' WHERE id = 'scaled-a4-preview-panel'"
+}
+
+Present plan
+Completed with input: {
+  "summary": "Step-by-step guide (no repository changes): keep the editor and preview at 50/50; wrap the preview in a scrollable viewer; put resume content in fixed A4 page elements; scale pages to fit the viewer while compensating for CSS transforms; paginate overflow into stacked pages; and use print styles for A4 output. The important implementation choice is that automatic live pagination needs component/JavaScript logic, not CSS alone.",
+  "recommendedAction": "exit_only"
+}
+
+The key is to separate the **preview panel** from the **A4 pages inside it**. Keep the panel at half-width; make each page A4-shaped, then scale it to fit the panel. This is a guide only—I haven’t changed your files.
+
+1. **Keep the editor and preview as two half-width columns.** In `body.css`, give the editor and preview panel equal flex widths, accounting for the gap. Don’t use `width: 50%` for the A4 page itself.
+
+2. **Add a preview viewport around the page.** In `Preview.jsx`, make an outer `.preview-panel` wrapper around the resume content. The panel should have a fixed or viewport-based height and `overflow-y: auto` so you can scroll through long resumes.
+
+3. **Make the resume content an A4 page.** Put the current resume content inside a `.preview-page` element. In `preview.css`, set the page to `width: 210mm` and `height: 297mm`, with `box-sizing: border-box` and your desired print margins as padding. The page has A4 proportions regardless of the panel’s width.
+
+4. **Scale the page to fit the panel.** Use a `ResizeObserver` to measure the available panel width and the A4 page width. Set the page’s CSS transform to `scale(panelWidth / pageWidth)`, capped at `1` so it never enlarges past actual size. Since `transform` doesn’t change an element’s layout size, wrap each page in a `.page-slot` and set that slot’s width and height to the scaled page dimensions. This prevents extra blank space and incorrect scrolling.
+
+5. **Paginate long resumes into separate pages.** The current preview is one continuous content flow. To show additional pages underneath, render multiple `.preview-page` elements inside the panel. Split content into blocks—such as each experience entry or education entry—and put the next block on a new page when it won’t fit in the remaining space. Keep a block together when possible. CSS alone can’t reliably distribute changing React content across live A4 sheets; this step needs pagination logic in the component.
+
+6. **Keep print output at actual A4 size.** In the print CSS, hide the editor and viewer frame, remove the screen scaling, set `@page { size: A4; }`, and allow page breaks between page elements.
+
+So the important distinction is: **50% width belongs to the preview panel; A4 dimensions belong to each page inside it.**

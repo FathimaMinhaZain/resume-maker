@@ -5,9 +5,9 @@
     padding: 20px;
 }
 
-/* .editor-container,
-.preview-card {
+.editor-container,
+.preview-container {
     flex: 0 0 calc((100% - 30px) / 2);
     min-width: 0;
     box-sizing: border-box;
-} */
+}
