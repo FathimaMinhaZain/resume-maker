@@ -1,16 +1,97 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# React Rsume Builder
 
-Currently, two official plugins are available:
+A responsive Resume builder application developed using React. Users can enter their personal information, education, skills, projects, and certifications to create a professional resume with a live preview.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Personal Information:** Add contact details and professional title.
+- **Professional Summary:** Write and update a personal profile.
+- **Education:** Add and remove education entries.
+- **Experience:** Add, edit, and remove work experience entries.
+- **Skills:** Organize technical and professional skills.
+- **Projects:** Add multiple projects with descriptions and links.
+- **Certifications:** Add certification details and issuing organizations.
+- **Live Preview:** View CV changes as information is entered.
+- **Sample Data:** Load pre-filled sample information to explore the layout.
+- **PDF Export:** Export the completed Resume as a PDF.
+- **Responsive Design:** Layout adapts to different screen sizes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd <project-folder>
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in your terminal to view the application.
+
+## Project Structure
+
+```text
+src/
+│
+├── components/
+│   ├── Header.jsx
+│   ├── Body.jsx
+│   ├── Editor.jsx
+│   ├── Preview.jsx
+│   ├── PreviewSection.jsx
+│   ├── ContactForm.jsx
+│   ├── Textfield.jsx
+│   ├── Textarea.jsx
+│   ├── SectionCard.jsx
+│   │
+│   └── forms/
+│       ├── ExperienceForm.jsx
+│       ├── EducationForm.jsx
+│       ├── SkillForm.jsx
+│       ├── ProjectForm.jsx
+│       └── CertificateForm.jsx
+│
+├── css/
+│
+├── data/
+│   └── sample.js
+│
+├── App.jsx
+└── main.jsx
+```
+
