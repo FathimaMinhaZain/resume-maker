@@ -2,13 +2,25 @@ import { useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import Body from './components/Body.jsx'
-import { sample } from './components/sample.js';
+// import { sample } from './components/sample.js';
+// import { sample } from './components/samples/mySample.js';
+import { sample } from './components/samples/AiJobSample.js';
+
 
 function App() {
 
   // show sample
   const handleShowSample = () => {
-    setContact(sample.contact);
+    setContact({
+      name: '',
+      title: '',
+      email: '',
+      phone: '',
+      location: '',
+      linkedin: '',
+      github: '',
+      ...sample.contact
+    });
     setSummary(sample.summary);
     setExperience(sample.experience);
     setEducation(sample.education);
@@ -26,7 +38,8 @@ function App() {
       email: '',
       phone: '',
       location: '',
-      linkedin: ''
+      linkedin: '',
+      github: ''
     });
 
     setSummary('');
@@ -45,7 +58,8 @@ function App() {
     email: '',
     phone: '',
     location: '',
-    linkedin: ''
+    linkedin: '',
+    github: ''
   });
 
   // summary

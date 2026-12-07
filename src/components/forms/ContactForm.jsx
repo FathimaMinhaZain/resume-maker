@@ -41,9 +41,16 @@ export default function ContactForm({ contact, update }) {
         {
             key: 'linkedin',
             label: 'LinkedIn',
-            placeholder: 'linkedin.com/inejghafa',
+            placeholder: 'linkedin.com/in/inejghafa',
             type: 'url',
             autoComplete: 'linkedin'
+        },
+        {
+            key: 'github',
+            label: 'GitHub',
+            placeholder: 'github.com/inejghafa',
+            type: 'url',
+            autoComplete: 'url'
         }
     ]
 
@@ -59,7 +66,7 @@ export default function ContactForm({ contact, update }) {
                         <Textfield
                             key={field.key}
                             label={field.label}
-                            value={contact[field.key]}
+                            value={contact[field.key] ?? ''}
                             onChange={(e) => update('contact',{[field.key]:e.target.value})}
                             placeholder={field.placeholder}
                             type={field.type}

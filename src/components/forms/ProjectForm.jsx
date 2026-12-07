@@ -1,4 +1,5 @@
 import Textfield from '../Textfield.jsx'
+import Textarea from '../Textarea.jsx'
 import SectionCard from '../SectionCard.jsx'
 
 export default function ProjectForm({ project, update, setProject }) {
@@ -19,8 +20,8 @@ export default function ProjectForm({ project, update, setProject }) {
     {
       key: 'description',
       label: 'Description',
-      placeholder: 'Steal, rescue, win',
-      type: 'text'
+      placeholder: 'Technologies: React, JavaScript\n• Built a responsive app\n• Added user authentication',
+      type: 'textarea'
     }
   ]
 
@@ -63,20 +64,32 @@ export default function ProjectForm({ project, update, setProject }) {
                 {ProjectFields.map((field) => (
 
                   <div className={field.key}  key={field.key}>
-                    <Textfield
-                    //   key={field.key}
-                      label={field.label}
-                      placeholder={field.placeholder}
-                      type={field.type}
-                      value={item[field.key]}
-                      onChange={(e) =>
-                        update(
-                          'project', {
-                          id: item.id,
-                          [field.key]: e.target.value
-                        })
-                      }
-                    />
+                    {field.type === 'textarea' ? (
+                      <Textarea
+                        label={field.label}
+                        placeholder={field.placeholder}
+                        value={item[field.key]}
+                        onChange={(e) =>
+                          update('project', {
+                            id: item.id,
+                            [field.key]: e.target.value
+                          })
+                        }
+                      />
+                    ) : (
+                      <Textfield
+                        label={field.label}
+                        placeholder={field.placeholder}
+                        type={field.type}
+                        value={item[field.key]}
+                        onChange={(e) =>
+                          update('project', {
+                            id: item.id,
+                            [field.key]: e.target.value
+                          })
+                        }
+                      />
+                    )}
                   </div>
 
                 ))}

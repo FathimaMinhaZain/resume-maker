@@ -10,7 +10,7 @@ export default function Header({ onShowSample, onClear }) {
                 <div className="header-right">
                     <button className="btn sample-btn" onClick={ onShowSample } >show sample</button>
                     <button className="btn clear-btn" onClick={onClear}>Clear</button>
-                    <button className="btn download-btn">Download as PDF</button>
+                    <button className="btn download-btn" onClick={() => window.print()}>Download as PDF</button>
                 </div>
             </div>
         </>
