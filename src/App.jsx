@@ -2,10 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import Header from './components/Header.jsx'
 import Body from './components/Body.jsx'
-// import { sample } from './components/sample.js';
-// import { sample } from './components/samples/mySample.js';
-import { sample } from './components/samples/AiJobSample.js';
-
+import { sample } from './components/sample.js';
 
 function App() {
 
